@@ -34,6 +34,13 @@ jobs:
         shell: pwsh
         run: .\build.ps1 -PythonPath (Get-Command python).Source -SkipDependencyInstall
 
+      - name: Verify standalone configuration
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath "dist\config.json")) {
+            throw "Build did not produce dist\config.json"
+          }
+
       - name: Install Inno Setup
         shell: pwsh
         run: choco install innosetup --no-progress --yes
