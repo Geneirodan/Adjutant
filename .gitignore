@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+installer/Output/

@@ -1,0 +1,44 @@
+name: Check Adjutant
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Run tests
+        shell: pwsh
+        run: python -m unittest discover --start-directory tests --verbose
+
+      - name: Build Adjutant.exe
+        shell: pwsh
+        run: .\build.ps1 -PythonPath (Get-Command python).Source -SkipDependencyInstall
+
+      - name: Verify executable
+        shell: pwsh
+        run: |
+          if (-not (Test-Path -LiteralPath "dist\Adjutant.exe")) {
+            throw "Build did not produce dist\Adjutant.exe"
+          }
