@@ -1,0 +1,6 @@
+Pillow
+numpy
+pystray
+requests
+sounddevice
+vosk

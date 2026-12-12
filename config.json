@@ -1,0 +1,32 @@
+{
+  "device": 1,
+  "home_assistant": {
+    "url": "",
+    "token": "",
+    "entity_id": "light.workshop_lights"
+  },
+  "names": [
+    "адъютант", 
+    "дежурный"
+  ],
+  "commands": [
+    {
+      "words": [
+        "включи",
+        "свет"
+      ],
+      "strict_order": false,
+      "output": "COMMAND: TURN LIGHT ON",
+      "service": "light.turn_on"
+    },
+    {
+      "words": [
+        "выключи",
+        "свет"
+      ],
+      "strict_order": false,
+      "output": "COMMAND: TURN LIGHT OFF",
+      "service": "light.turn_off"
+    }
+  ]
+}
