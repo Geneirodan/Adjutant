@@ -21,7 +21,6 @@ UninstallDisplayIcon={app}\Adjutant.exe
 
 [Files]
 Source: "..\dist\Adjutant.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\config.json"; DestDir: "{app}"; Flags: ignoreversion onlyifdoesntexist
 
 [Icons]
 Name: "{userprograms}\Adjutant\Adjutant"; Filename: "{app}\Adjutant.exe"; WorkingDir: "{app}"; IconFilename: "{app}\Adjutant.exe"

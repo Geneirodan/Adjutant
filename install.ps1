@@ -21,7 +21,6 @@ if (-not (Test-Path -LiteralPath $sourceExecutable)) {
 Copy-Item -LiteralPath $sourceExecutable -Destination $installedExecutable -Force
 
 $filesToCopy = @(
-    "config.json",
     "README.md",
     "uninstall.ps1"
 )
@@ -32,10 +31,6 @@ foreach ($file in $filesToCopy) {
 
     if (-not (Test-Path -LiteralPath $sourcePath)) {
         throw "Required source file not found: $sourcePath"
-    }
-
-    if ($file -eq "config.json" -and (Test-Path -LiteralPath $targetPath)) {
-        continue
     }
 
     Copy-Item -LiteralPath $sourcePath -Destination $targetPath -Force

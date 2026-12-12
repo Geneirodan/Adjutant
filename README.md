@@ -50,19 +50,20 @@ For `strict_order: false`, command words may be spoken in any order.
 
 ## Start
 
-From PowerShell:
+To run the system-tray application from PowerShell:
 
 ```powershell
-.\start-recognize.ps1
+.\start-tray.ps1
 ```
 
 From Command Prompt or by double-clicking:
 
 ```cmd
-start-recognize.cmd
+start-tray.cmd
 ```
 
-The scripts load `.env` and start the Python program from `.venv`.
+The scripts load `.env` when present and start the tray application from
+`.venv`.
 
 ## Install and start with Windows
 
@@ -72,7 +73,8 @@ Build the Windows executable first:
 .\build.ps1
 ```
 
-This creates `dist\Adjutant.exe` using PyInstaller. Then run the installer from
+This creates `dist\Adjutant.exe` using PyInstaller and includes the Vosk
+runtime required by the standalone application. Then run the installer from
 PowerShell:
 
 ```powershell
@@ -87,12 +89,16 @@ entry is stored in the current user's `Run` registry key and launches
 `Adjutant.exe` directly; it does not depend on Python or PowerShell at Windows
 login. As a result, Task Manager identifies the process as `Adjutant.exe`.
 
-The installer preserves an existing installed `config.json`. After
+The application stores `config.json` beside the installed executable. If it
+does not exist, the application creates it on first launch. After
 installation, edit:
 
 ```text
 %LOCALAPPDATA%\Adjutant\config.json
 ```
+
+When `Adjutant.exe` starts without a `config.json`, it creates a default
+configuration beside the executable.
 
 The installer requires `dist\Adjutant.exe`. Rebuild it with `build.ps1` after
 changing the source code, then run the installer again.
@@ -111,6 +117,9 @@ Python or PowerShell on the target PC.
 
 Its uninstaller asks whether to save `config.json` to
 `Desktop\Adjutant-config-backup` before removing the application.
+
+Each release is tagged as `v1.0.<run number>`. The same version is applied to
+the GitHub release and the Inno Setup installer.
 
 Every push to `dev` runs the `Check Adjutant` workflow. It runs the unit tests
 and verifies that `Adjutant.exe` can be built successfully.
@@ -160,8 +169,6 @@ config.json               Non-secret assistant settings
 .env                      Local secrets, excluded from Git
 assets/adjutant.ico       Windows shortcut icon
 assets/adjutant.png       Tray icon image
-start-recognize.ps1       PowerShell launcher
-start-recognize.cmd       Command Prompt launcher
 start-tray.ps1            Windowless tray launcher
 start-tray.cmd            Command Prompt tray launcher
 requirements.txt          Python dependencies
